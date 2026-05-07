@@ -1,0 +1,5 @@
+{
+    "name": "Nav",
+    "description": "Manual navigation from a JSON config file",
+    "class": "Nav"
+}

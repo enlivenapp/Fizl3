@@ -1,0 +1,30 @@
+{
+    "name": "enlivenapp/fizl3",
+    "description": "Fizl3 - Simple, lightweight CMS",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Enlivenapp",
+            "email": "mw@enlivenapp.com",
+            "role": "Fizl3 Developer"
+        },
+        {
+            "name": "Adam Fairholm",
+            "email": "adam.fairholm@gmail.com",
+            "role": "Original Fizl Creator"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "flightphp/core": "^3.0",
+        "enlivenapp/vision": "*",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fizl\\": "app/"
+        }
+    }
+}

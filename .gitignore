@@ -1,0 +1,5 @@
+/vendor/
+/database/*.db
+.claude/
+.DS_Store
+*.swp
