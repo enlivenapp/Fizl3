@@ -1,12 +1,12 @@
-[![Stable? Not Quite Yet](https://img.shields.io/badge/stable%3F-not%20quite%20yet-blue?style=for-the-badge)](https://packagist.org/packages/enlivenapp/fizl3)
-[![License](https://img.shields.io/packagist/l/enlivenapp/fizl3?style=for-the-badge)](https://packagist.org/packages/enlivenapp/fizl3)
-[![PHP Version](https://img.shields.io/packagist/php-v/enlivenapp/fizl3?style=for-the-badge)](https://packagist.org/packages/enlivenapp/fizl3)
-[![Monthly Downloads](https://img.shields.io/packagist/dm/enlivenapp/fizl3?style=for-the-badge)](https://packagist.org/packages/enlivenapp/fizl3)
-[![Total Downloads](https://img.shields.io/packagist/dt/enlivenapp/fizl3?style=for-the-badge)](https://packagist.org/packages/enlivenapp/fizl3)
-[![GitHub Issues](https://img.shields.io/github/issues/enlivenapp/fizl3?style=for-the-badge)](https://github.com/enlivenapp/Fizl3/issues)
-[![Contributors](https://img.shields.io/github/contributors/enlivenapp/fizl3?style=for-the-badge)](https://github.com/enlivenapp/Fizl3/graphs/contributors)
-[![Latest Release](https://img.shields.io/github/v/release/enlivenapp/fizl3?style=for-the-badge)](https://github.com/enlivenapp/Fizl3/releases)
-[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-blue?style=for-the-badge)](https://github.com/enlivenapp/Fizl3/pulls)
+[![Stable? Not Quite Yet](https://img.shields.io/badge/stable%3F-not%20quite%20yet-blue?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
+[![License](https://img.shields.io/packagist/l/fizl3/fizl3?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
+[![PHP Version](https://img.shields.io/packagist/php-v/fizl3/fizl3?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
+[![Monthly Downloads](https://img.shields.io/packagist/dm/fizl3/fizl3?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
+[![Total Downloads](https://img.shields.io/packagist/dt/fizl3/fizl3?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
+[![GitHub Issues](https://img.shields.io/github/issues/Fizl3/fizl3?style=for-the-badge)](https://github.com/Fizl3/Fizl3/issues)
+[![Contributors](https://img.shields.io/github/contributors/Fizl3/fizl3?style=for-the-badge)](https://github.com/Fizl3/Fizl3/graphs/contributors)
+[![Latest Release](https://img.shields.io/github/v/release/Fizl3/fizl3?style=for-the-badge)](https://github.com/Fizl3/Fizl3/releases)
+[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-blue?style=for-the-badge)](https://github.com/Fizl3/Fizl3/pulls)
 
 <p align="center">
   <img src="public/assets/img/fizl3-logo.png" alt="Fizl3" width="200">
@@ -27,7 +27,7 @@ A simple, lightweight CMS built on [FlightPHP](https://flightphp.com/), [Vision]
 ### Composer
 
 ```bash
-composer create-project enlivenapp/fizl3 your-site
+composer create-project fizl3/fizl3 your-site
 ```
 
 ### Zip
