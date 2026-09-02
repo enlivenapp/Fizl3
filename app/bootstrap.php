@@ -27,9 +27,18 @@ use Enlivenapp\Vision\Engine;
 
 $config = require __DIR__ . '/../config/config.php';
 
+$isSecureRequest = (
+    (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
+    || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443)
+    || (
+        !empty($_SERVER['HTTP_X_FORWARDED_PROTO'])
+        && strtolower((string) $_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https'
+    )
+);
+
 session_set_cookie_params([
     'httponly' => true,
-    'secure' => !empty($_SERVER['HTTPS']),
+    'secure' => $isSecureRequest,
     'samesite' => 'Lax',
 ]);
 session_start();
@@ -146,7 +155,8 @@ Flight::route('POST /admin/login', function () {
     (new AuthController())->login();
 });
 
-Flight::route('GET /admin/logout', function () {
+Flight::route('POST /admin/logout', function () {
+    Flight::validateCsrf();
     (new AuthController())->logout();
 });
 

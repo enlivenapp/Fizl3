@@ -24,7 +24,11 @@
         <h3 style="margin-top:1.5rem">Change Password</h3>
         <div class="form-group">
             <label for="new_password">New Password</label>
-            <input type="password" id="new_password" name="new_password" placeholder="Leave blank to keep current">
+            <input type="password" id="new_password" name="new_password" minlength="8" placeholder="At least 8 characters">
+        </div>
+        <div class="form-group">
+            <label for="confirm_password">Confirm New Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" minlength="8" placeholder="Re-enter new password">
         </div>
 
         <div style="margin-top:1rem">

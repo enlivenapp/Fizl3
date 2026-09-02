@@ -22,7 +22,7 @@
             </div>
             <div class="form-group">
                 <label for="slug">Slug</label>
-                <input type="text" id="slug" name="slug" value="{{ page.slug | default('') }}" required placeholder="e.g. about/team">
+                <input type="text" id="slug" name="slug" value="{{ page.slug | default('') }}" required pattern="[a-z0-9]+([/-][a-z0-9]+)*" placeholder="e.g. about/team">
             </div>
         </div>
 

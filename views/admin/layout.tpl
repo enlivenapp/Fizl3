@@ -66,7 +66,10 @@
         <a href="/admin/settings" {% if active_nav == 'settings' %}class="active"{% endif %}>Settings</a>
         <span class="spacer"></span>
         <a href="/" target="_blank">View Site</a>
-        <a href="/admin/logout">Logout</a>
+        <form method="post" action="/admin/logout" style="display:inline;margin:0">
+            {% csrf %}
+            <button type="submit" style="background:none;border:none;color:#b2bec3;padding:0 .75rem;font-size:.9rem;cursor:pointer">Logout</button>
+        </form>
     </nav>
 
     <div class="container">

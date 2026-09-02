@@ -1,13 +1,3 @@
-[![Stable? Not Quite Yet](https://img.shields.io/badge/stable%3F-not%20quite%20yet-blue?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
-[![License](https://img.shields.io/packagist/l/fizl3/fizl3?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
-[![PHP Version](https://img.shields.io/packagist/php-v/fizl3/fizl3?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
-[![Monthly Downloads](https://img.shields.io/packagist/dm/fizl3/fizl3?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
-[![Total Downloads](https://img.shields.io/packagist/dt/fizl3/fizl3?style=for-the-badge)](https://packagist.org/packages/fizl3/fizl3)
-[![GitHub Issues](https://img.shields.io/github/issues/Fizl3/fizl3?style=for-the-badge)](https://github.com/Fizl3/Fizl3/issues)
-[![Contributors](https://img.shields.io/github/contributors/Fizl3/fizl3?style=for-the-badge)](https://github.com/Fizl3/Fizl3/graphs/contributors)
-[![Latest Release](https://img.shields.io/github/v/release/Fizl3/fizl3?style=for-the-badge)](https://github.com/Fizl3/Fizl3/releases)
-[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-blue?style=for-the-badge)](https://github.com/Fizl3/Fizl3/pulls)
-
 <p align="center">
   <img src="public/assets/img/fizl3-logo.png" alt="Fizl3" width="200">
 </p>
@@ -16,11 +6,14 @@
 
 A simple, lightweight CMS built on [FlightPHP](https://flightphp.com/), [Vision](https://github.com/enlivenapp/Vision) template engine and SQLite. No complex setup, no heavy frameworks, just a simple, fast website.
 
+I chose this to tinker with and learn writing code with AI Agents. 'Fizl' has some potential issues with copyright as other companies have products named 'fizl', It appears Adam's(see credits below) was the first 'fizl' though way back in the day.  I don't expect anything to come of this project as my sites are set on keeping [Pubvana CMS](https://github.com/Pubvana-CMS/pubvana) up to date.
+
 ## Requirements
 
 - PHP 8.2+
 - PDO SQLite extension
 - Apache or Nginx
+- FlightPHP v3^
 
 ## Installation
 
@@ -47,6 +40,12 @@ On first run, Fizl3 automatically:
 - Creates a published home page
 
 **Change the default password immediately** via Settings in the admin panel.
+
+## Support & Updates
+
+There won't be much, if any, coding work done on this project.  It's possible if you find a bug that I may have time to fix it, [Get in touch](https://github.com/enlivenapp) and I'll do what I can. 
+
+Devs, PRs are welcome.
 
 ## Directory Structure
 

@@ -16,6 +16,8 @@ use Flight;
 
 class AdminController
 {
+    private const VALID_STATUSES = ['draft', 'published'];
+
     public function dashboard(): void
     {
         $pages = Flight::get('pageModel')->all();
@@ -56,23 +58,21 @@ class AdminController
     {
         Flight::validateCsrf();
 
-        $slug = trim($_POST['slug'] ?? '', '/');
+        $data = $this->pageInput();
+        $error = $this->validatePageInput($data);
+        if ($error !== null) {
+            $_SESSION['flash'] = ['type' => 'error', 'message' => $error];
+            Flight::redirect('/admin/pages/create');
+            return;
+        }
 
-        if (Flight::get('pageModel')->slugExists($slug)) {
+        if (Flight::get('pageModel')->slugExists($data['slug'])) {
             $_SESSION['flash'] = ['type' => 'error', 'message' => 'That slug is already in use.'];
             Flight::redirect('/admin/pages/create');
             return;
         }
 
-        Flight::get('pageModel')->create([
-            'title' => $_POST['title'] ?? '',
-            'slug' => $slug,
-            'body' => $_POST['body'] ?? '',
-            'meta_title' => $_POST['meta_title'] ?? '',
-            'meta_description' => $_POST['meta_description'] ?? '',
-            'status' => $_POST['status'] ?? 'draft',
-            'sort_order' => (int) ($_POST['sort_order'] ?? 0),
-        ]);
+        Flight::get('pageModel')->create($data);
 
         $_SESSION['flash'] = ['type' => 'success', 'message' => 'Page created.'];
         Flight::redirect('/admin/pages');
@@ -104,23 +104,21 @@ class AdminController
             return;
         }
 
-        $slug = trim($_POST['slug'] ?? '', '/');
+        $data = $this->pageInput();
+        $error = $this->validatePageInput($data);
+        if ($error !== null) {
+            $_SESSION['flash'] = ['type' => 'error', 'message' => $error];
+            Flight::redirect('/admin/pages/' . $id . '/edit');
+            return;
+        }
 
-        if (Flight::get('pageModel')->slugExists($slug, $id)) {
+        if (Flight::get('pageModel')->slugExists($data['slug'], $id)) {
             $_SESSION['flash'] = ['type' => 'error', 'message' => 'That slug is already in use.'];
             Flight::redirect('/admin/pages/' . $id . '/edit');
             return;
         }
 
-        Flight::get('pageModel')->update($id, [
-            'title' => $_POST['title'] ?? '',
-            'slug' => $slug,
-            'body' => $_POST['body'] ?? '',
-            'meta_title' => $_POST['meta_title'] ?? '',
-            'meta_description' => $_POST['meta_description'] ?? '',
-            'status' => $_POST['status'] ?? 'draft',
-            'sort_order' => (int) ($_POST['sort_order'] ?? 0),
-        ]);
+        Flight::get('pageModel')->update($id, $data);
 
         $_SESSION['flash'] = ['type' => 'success', 'message' => 'Page updated.'];
         Flight::redirect('/admin/pages');
@@ -148,9 +146,16 @@ class AdminController
     {
         Flight::validateCsrf();
 
+        $passwordError = $this->validatePasswordChange();
+        if ($passwordError !== null) {
+            $_SESSION['flash'] = ['type' => 'error', 'message' => $passwordError];
+            Flight::redirect('/admin/settings');
+            return;
+        }
+
         Flight::get('settingModel')->setMany([
-            'site_title' => $_POST['site_title'] ?? '',
-            'site_description' => $_POST['site_description'] ?? '',
+            'site_title' => trim($_POST['site_title'] ?? ''),
+            'site_description' => trim($_POST['site_description'] ?? ''),
         ]);
 
         if (!empty($_POST['new_password'])) {
@@ -159,5 +164,59 @@ class AdminController
 
         $_SESSION['flash'] = ['type' => 'success', 'message' => 'Settings saved.'];
         Flight::redirect('/admin/settings');
+    }
+
+    private function pageInput(): array
+    {
+        return [
+            'title' => trim($_POST['title'] ?? ''),
+            'slug' => trim($_POST['slug'] ?? '', '/'),
+            'body' => $_POST['body'] ?? '',
+            'meta_title' => trim($_POST['meta_title'] ?? ''),
+            'meta_description' => trim($_POST['meta_description'] ?? ''),
+            'status' => $_POST['status'] ?? 'draft',
+            'sort_order' => (int) ($_POST['sort_order'] ?? 0),
+        ];
+    }
+
+    private function validatePageInput(array $data): ?string
+    {
+        if ($data['title'] === '') {
+            return 'Title is required.';
+        }
+
+        if ($data['slug'] === '') {
+            return 'Slug is required.';
+        }
+
+        if (!preg_match('#^[a-z0-9]+(?:[/-][a-z0-9]+)*$#', $data['slug'])) {
+            return 'Slug may only contain lowercase letters, numbers, dashes, and forward slashes.';
+        }
+
+        if (!in_array($data['status'], self::VALID_STATUSES, true)) {
+            return 'Invalid page status selected.';
+        }
+
+        return null;
+    }
+
+    private function validatePasswordChange(): ?string
+    {
+        $newPassword = (string) ($_POST['new_password'] ?? '');
+        $confirmPassword = (string) ($_POST['confirm_password'] ?? '');
+
+        if ($newPassword === '' && $confirmPassword === '') {
+            return null;
+        }
+
+        if (strlen($newPassword) < 8) {
+            return 'New password must be at least 8 characters long.';
+        }
+
+        if ($newPassword !== $confirmPassword) {
+            return 'New password and confirmation do not match.';
+        }
+
+        return null;
     }
 }
